@@ -1,10 +1,11 @@
-/* With You Agency: Google Ads contact-click measurement, consent required. */
+/* With You Agency: Google Ads and GA4 measurement, consent required. */
 (() => {
   'use strict';
   const ADS_ID = 'AW-11466731418';
+  const ANALYTICS_ID = 'G-HGZX2MEBH6';
   const DESTINATION = ADS_ID + '/mQjKCNryxLgdEJrf4dsq';
   const FORM_DESTINATION = ADS_ID + '/6UAmCMH3hZcZEJrf4dsq';
-  const KEY = 'wy_measurement_consent_v1';
+  const KEY = 'wy_measurement_consent_v2';
   let allowed = false;
   let loaded = false;
   let recorded = false;
@@ -21,13 +22,17 @@
   function enable() {
     allowed = true;
     tag('consent', 'update', {
-      ad_storage: 'granted', analytics_storage: 'denied',
+      ad_storage: 'granted', analytics_storage: 'granted',
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
     if (loaded) { recordSubmission(); return; }
     loaded = true;
     tag('js', new Date());
     tag('config', ADS_ID, { allow_ad_personalization_signals: false });
+    tag('config', ANALYTICS_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS_ID;
@@ -42,7 +47,7 @@
     });
     document.cookie.split(';').forEach(part => {
       const name = part.trim().split('=')[0];
-      if (!name.startsWith('_gcl_')) return;
+      if (!name.startsWith('_gcl_') && name !== '_ga' && !name.startsWith('_ga_')) return;
       ['', location.hostname, '.' + location.hostname, '.withyouagency.it'].forEach(domain => {
         document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax; Secure' + (domain ? '; domain=' + domain : '');
       });
@@ -55,6 +60,7 @@
     const key = 'wy_submission_' + id;
     try { if (localStorage.getItem(key)) return; } catch (_) {}
     tag('event', 'conversion', { send_to: FORM_DESTINATION, transaction_id: id });
+    tag('event', 'generate_lead', { send_to: ANALYTICS_ID });
     try { localStorage.setItem(key, 'recorded'); } catch (_) {}
   }
   window.addEventListener('message', event => {
@@ -96,8 +102,8 @@
     document.head.appendChild(style);
     const panel = document.createElement('section');
     panel.id = 'wy-consent';
-    panel.setAttribute('aria-label', 'Preferenze misurazione pubblicitaria');
-    panel.innerHTML = '<p><strong>Misurazione degli annunci</strong></p><p>Con il tuo consenso utilizziamo Google Ads per misurare le visite provenienti dagli annunci, gli invii del modulo e i clic sui contatti, tramite cookie e dati di navigazione. Il clic non conferma l’invio di un’email. Non attiviamo pubblicità personalizzata. Puoi rifiutare e usare tutti i servizi, oppure cambiare scelta dal pulsante “Preferenze cookie” a fondo pagina. <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank" rel="noopener noreferrer">Come Google utilizza i dati</a>. Titolare: With You SRL, <a href="mailto:info@withyouagency.it">info@withyouagency.it</a>. La scelta viene conservata per 6 mesi.</p><div class="wy-actions"><button type="button" id="wy-accept">Accetta misurazione</button><button type="button" id="wy-reject">Rifiuta misurazione</button></div>';
+    panel.setAttribute('aria-label', 'Preferenze misurazione visite e annunci');
+    panel.innerHTML = '<p><strong>Misurazione delle visite e degli annunci</strong></p><p>Con il tuo consenso utilizziamo Google Analytics per misurare le visite al sito, la loro provenienza e gli invii del modulo, e Google Ads per misurare i risultati degli annunci e i clic sui contatti, tramite cookie e dati di navigazione. Il clic non conferma l’invio di un’email. Non attiviamo pubblicità personalizzata. Puoi rifiutare e usare tutti i servizi, oppure cambiare scelta dal pulsante “Preferenze cookie” a fondo pagina. <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank" rel="noopener noreferrer">Come Google utilizza i dati</a>. Titolare: With You SRL, <a href="mailto:info@withyouagency.it">info@withyouagency.it</a>. La scelta viene conservata per 6 mesi.</p><div class="wy-actions"><button type="button" id="wy-accept">Accetta misurazione</button><button type="button" id="wy-reject">Rifiuta misurazione</button></div>';
     document.body.appendChild(panel);
     const preference = document.createElement('button');
     preference.type = 'button';
