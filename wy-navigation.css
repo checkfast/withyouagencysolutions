@@ -1,0 +1,26 @@
+
+/* Shared navigation and return-to-top controls. */
+.wy-site-header{position:sticky;top:0;z-index:90}
+.wy-menu-toggle{display:none}
+.wy-back-top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid #9fceb2;border-radius:50%;background:#0b1c2c;color:#fff;box-shadow:0 4px 18px #0003;cursor:pointer}
+.wy-back-top[hidden]{display:none}
+.wy-back-top svg,.wy-menu-toggle svg{width:22px;height:22px;flex-shrink:0}
+.wy-back-top:focus-visible,.wy-menu-toggle:focus-visible{outline:3px solid #9fceb2;outline-offset:3px}
+@media(max-width:860px){
+ .wy-site-header{background:#0b1c2c!important;color:#f4f1ea!important}
+ .wy-navigation{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px!important;padding:12px 20px!important;margin:auto!important;max-width:1180px!important;width:100%;box-sizing:border-box}
+ .wy-navigation>.brand{flex:1;min-width:0;color:#f4f1ea}
+ .wy-navigation>.brand span{font-size:16px}
+ .wy-navigation>.nav-right{margin-left:auto;gap:8px}
+ .wy-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-width:78px;min-height:44px;padding:8px 10px;background:transparent;color:#f4f1ea;border:1px solid #9fceb2;border-radius:5px;font:600 14px/1.2 Arial,sans-serif;cursor:pointer}
+ .wy-navigation>.wy-menu-links{display:none!important;order:10;flex:0 0 100%;width:100%;list-style:none;padding:10px 0 4px!important;margin:0!important;border-top:1px solid #ffffff30;gap:4px!important}
+ .wy-navigation>.wy-menu-links.wy-open{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ .wy-menu-links a{display:block!important;box-sizing:border-box;min-height:44px;padding:11px 12px!important;font:16px/1.4 Arial,sans-serif!important;color:#f4f1ea!important;text-decoration:none!important;opacity:1!important;border-radius:4px}
+ .wy-menu-links a:hover{background:#ffffff12}
+ .wy-menu-links .btn{background:#9fceb2;color:#081420!important}
+ .wy-navigation .nav-cta{display:none!important}
+ .wy-navigation .lang-toggle{min-width:40px;min-height:40px;padding:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+[id]{scroll-margin-top:100px}
